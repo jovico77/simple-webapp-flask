@@ -65,7 +65,9 @@ jobs:
       
       - name: Tag Docker Image
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/master'
-        run: docker tag simple-webapp-flask ghcr.io/${{ github.repository }}:latest
+        run: | 
+          docker tag simple-webapp-flask ghcr.io/${{ github.repository }}:latest
+          docker tag simple-webapp-flask ghcr.io/${{ github.repository }}:${{ github.sha }}
 
       - name: Log in to GitHub Container Registry
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/master'
@@ -77,4 +79,6 @@ jobs:
 
       - name: Push Docker Image
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/master'
-        run: docker push ghcr.io/${{ github.repository }}:latest
+        run: | 
+          docker push ghcr.io/${{ github.repository }}:latest
+          docker push ghcr.io/${{ github.repository }}:${{ github.sha }}
